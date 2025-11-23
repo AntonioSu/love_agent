@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2 class="mb-4">Daily Relationship Reports</h2>
+<div class="row">
+    {% if not reports %}
+    <div class="col-12">
+        <div class="alert alert-warning">No conversations yet. Start chatting to get reports!</div>
+    </div>
+    {% else %}
+        {% for report in reports %}
+        <div class="col-md-12 mb-4">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">Report for: {{ report.match }}</h4>
+                </div>
+                <div class="card-body">
+                    <div class="report-content">
+                        {{ report.summary | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}
+

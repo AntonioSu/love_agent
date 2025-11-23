@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <!-- Left Column: Basic Info -->
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm" style="border-radius: 24px; overflow: hidden;">
+            <div class="card-body text-center p-4">
+                {% if user.basic_info.photo %}
+                <img src="{{ user.basic_info.photo }}" class="rounded-circle mb-4 shadow-sm" style="width: 160px; height: 160px; object-fit: cover; border: 4px solid white; box-shadow: 0 0 0 2px #FF9A9E;">
+                {% else %}
+                <div class="bg-light rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center text-accent-pink shadow-inner" style="width: 160px; height: 160px; font-size: 64px; font-weight: bold; border: 4px solid white; box-shadow: 0 0 0 2px #FF9A9E;">
+                    {{ user.basic_info.name[0] }}
+                </div>
+                {% endif %}
+                
+                <h3 class="mb-1 fw-bold">{{ user.basic_info.name }}</h3>
+                <p class="text-muted mb-3">{{ user.basic_info.age }}岁 • {{ user.basic_info.location }}</p>
+                
+                <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+                    <span class="badge bg-light text-dark border">{{ user.basic_info.mbti }}</span>
+                    <span class="badge bg-light text-dark border">{{ user.basic_info.occupation }}</span>
+                    <span class="badge bg-light text-dark border">{{ user.basic_info.school }}</span>
+                </div>
+
+                <hr class="my-4" style="opacity: 0.1;">
+
+                <div class="text-start px-3">
+                    <div class="row mb-2">
+                        <div class="col-5 text-muted small">身高</div>
+                        <div class="col-7 fw-medium">{{ user.basic_info.height }} cm</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-5 text-muted small">体重</div>
+                        <div class="col-7 fw-medium">{{ user.basic_info.weight }} kg</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-5 text-muted small">家乡</div>
+                        <div class="col-7 fw-medium">{{ user.basic_info.hometown }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: AI Analysis -->
+    <div class="col-md-8 mb-4">
+        <div class="card h-100 border-0 shadow-sm" style="border-radius: 24px;">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+                <div class="d-flex align-items-center">
+                    <div class="icon-box me-3 d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px; background: linear-gradient(135deg, #FF9A9E, #a18cd1); border-radius: 12px;">
+                        ✨
+                    </div>
+                    <h4 class="mb-0 fw-bold">AI 专属画像</h4>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <h5 class="text-accent-blue mb-3 fw-bold">深度解读</h5>
+                <div class="p-4 rounded-4 mb-4" style="background-color: #f8f9fa; line-height: 1.8; color: #555;">
+                    {{ user.profile.get('summary', '正在分析中...') }}
+                </div>
+                
+                <h5 class="text-accent-pink mb-3 fw-bold">性格标签</h5>
+                <div class="mb-4">
+                    {% for tag in user.profile.get('tags', []) %}
+                        <span class="badge rounded-pill me-2 mb-2 py-2 px-3" style="background-color: rgba(255, 154, 158, 0.15); color: #ff6b6b; font-weight: normal; font-size: 0.9rem;"># {{ tag }}</span>
+                    {% endfor %}
+                    {% for tag in user.manual_tags %}
+                        <span class="badge rounded-pill me-2 mb-2 py-2 px-3" style="background-color: rgba(161, 140, 209, 0.15); color: #845ef7; font-weight: normal; font-size: 0.9rem;"># {{ tag }}</span>
+                    {% endfor %}
+                </div>
+                
+                <div class="mt-4 pt-3 border-top">
+                    <label class="form-label text-muted small">觉得不够准确？手动补充标签：</label>
+                    <form method="POST" class="d-flex">
+                        <input type="text" name="new_tag" class="form-control me-2" placeholder="例如：猫奴、户外达人..." style="border-radius: 12px;">
+                        <button type="submit" class="btn btn-outline-primary" style="border-radius: 12px; padding-left: 20px; padding-right: 20px;">添加</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3 justify-content-center">
+    <div class="col-md-6 text-center">
+        <a href="/recommendations" class="btn btn-primary btn-lg w-100 py-3 shadow-lg" style="border-radius: 16px; font-size: 1.2rem;">
+            查看为您匹配的嘉宾 <span class="ms-2">💖</span>
+        </a>
+    </div>
+</div>
+{% endblock %}

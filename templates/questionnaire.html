@@ -1,0 +1,119 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="text-center mb-5">
+            <h2 class="mb-2 display-6" style="font-weight: 700;">AI <span class="text-accent-pink">深度访谈</span></h2>
+            <p class="text-muted">请真诚回答以下问题，让我们更懂你的心</p>
+        </div>
+
+        <form method="POST" id="questionnaireForm">
+            <div class="card mb-4">
+                <div class="card-header border-0 pb-0">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 4px; height: 24px; background: linear-gradient(to bottom, #FF9A9E, #a18cd1); border-radius: 2px; margin-right: 12px;"></div>
+                        <h4 class="mb-0">情感与价值观</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% for question in questions %}
+                    <div class="chat-bubble-container mb-4">
+                        <div class="d-flex mb-2">
+                            <div class="ai-avatar me-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background: linear-gradient(135deg, #FF9A9E, #a18cd1); border-radius: 50%; color: white; font-weight: bold; font-size: 14px;">
+                                AI
+                            </div>
+                            <div class="ai-message p-3" style="background-color: #f0f2f5; border-radius: 18px 18px 18px 2px; max-width: 85%; color: #333;">
+                                {{ question }}
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <div style="width: 85%;">
+                                <textarea class="form-control" name="q{{ loop.index0 }}" rows="2" placeholder="在此输入您的回答..." style="border-radius: 18px 2px 18px 18px; border-color: #FF9A9E; background-color: #fffafb;" required>{{ default_answers[loop.index0] }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="mt-4 mb-5">
+                <button type="submit" class="btn btn-primary w-100 py-3 text-lg">
+                    生成我的专属画像 <span class="ms-2">✨</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; overflow: hidden;">
+      <div class="modal-body text-center p-5">
+        <div class="mb-4">
+            <div class="spinner-border text-accent-pink" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+        <h4 class="mb-3 fw-bold">正在为您生成专属画像...</h4>
+        <p class="text-muted mb-4">AI 正在深度分析您的回答，并寻找与您灵魂契合的那个 TA</p>
+        
+        <div class="progress" style="height: 12px; border-radius: 6px; background-color: #f0f0f0;">
+          <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%; background: linear-gradient(90deg, #FF9A9E, #a18cd1);"></div>
+        </div>
+        <p id="progressText" class="mt-3 small text-muted font-monospace">正在初始化...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('questionnaireForm').addEventListener('submit', function(e) {
+    // Show modal
+    var loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+    loadingModal.show();
+    
+    // Simulate progress
+    var progressBar = document.getElementById('progressBar');
+    var progressText = document.getElementById('progressText');
+    var width = 0;
+    
+    // Progress simulation
+    var interval = setInterval(function() {
+        // Asymptotic progress: fast at first, then slower
+        // Target is to reach ~90% in about 30-40 seconds
+        
+        var step = 0;
+        if (width < 30) {
+            step = 1.5; // Initial boost
+        } else if (width < 60) {
+            step = 0.5; // Moderate pace
+        } else if (width < 85) {
+            step = 0.2; // Slowing down
+        } else if (width < 95) {
+            step = 0.05; // Crawling
+        } else {
+            step = 0; // Wait at 95%
+        }
+        
+        width += step;
+        if (width > 95) width = 95;
+        
+        if (width >= 95) {
+            progressText.innerText = "正在打磨最后细节...请耐心等待";
+            progressText.classList.add('text-accent-pink');
+        } else {
+            // Update text based on progress
+            if(width < 30) progressText.innerText = "正在深度解读您的回答...";
+            else if(width < 60) progressText.innerText = "正在构建您的多维性格画像...";
+            else if(width < 80) progressText.innerText = "正在为您匹配潜在的灵魂伴侣...";
+            else progressText.innerText = "即将完成...";
+        }
+        
+        progressBar.style.width = width + '%';
+        
+    }, 200); // Slower update interval (200ms) 
+});
+</script>
+{% endblock %}

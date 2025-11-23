@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2 class="mb-4">Your Potential Matches</h2>
+<div class="row">
+    {% for match in matches %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center text-white me-3" style="width: 60px; height: 60px;">
+                        <span class="h4 mb-0">{{ match.name[0] }}</span>
+                    </div>
+                    <div>
+                        <h4 class="mb-0">{{ match.name }}</h4>
+                        <small class="text-muted">{{ match.age }} • {{ match.location }} • {{ match.mbti }}</small>
+                    </div>
+                </div>
+                <p>{{ match.bio }}</p>
+                <div class="mb-3">
+                    {% for tag in match.tags %}
+                        <span class="badge bg-light text-dark">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                <a href="/chat/{{ match.id }}" class="btn btn-outline-primary w-100">Start Conversation</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

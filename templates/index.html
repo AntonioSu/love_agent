@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="text-center mb-5">
+            <h2 class="mb-2 display-6" style="font-weight: 700;">开启您的<span class="text-accent-pink">浪漫</span>之旅</h2>
+            <p class="text-muted">告诉我们关于你的一切，让 AI 为你寻找灵魂伴侣</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-header border-0 pb-0">
+                <div class="d-flex align-items-center">
+                    <div style="width: 4px; height: 24px; background: linear-gradient(to bottom, #FF9A9E, #a18cd1); border-radius: 2px; margin-right: 12px;"></div>
+                    <h4 class="mb-0">基础档案</h4>
+                </div>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label">昵称 / 姓名</label>
+                            <input type="text" class="form-control" name="name" placeholder="请输入您的称呼" value="{{ default_info.name }}" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label">照片链接 (选填)</label>
+                            <input type="text" class="form-control" name="photo" placeholder="https://..." value="{{ default_info.photo }}">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label">年龄</label>
+                            <input type="number" class="form-control" name="age" placeholder="25" value="{{ default_info.age }}" required>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label">身高 (cm)</label>
+                            <input type="text" class="form-control" name="height" placeholder="175" value="{{ default_info.height }}">
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label">体重 (kg)</label>
+                            <input type="text" class="form-control" name="weight" placeholder="60" value="{{ default_info.weight }}">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label">毕业院校</label>
+                            <input type="text" class="form-control" name="school" placeholder="例如：北京大学" value="{{ default_info.school }}">
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label">职业</label>
+                            <input type="text" class="form-control" name="occupation" placeholder="例如：产品经理" value="{{ default_info.occupation }}">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label">MBTI 人格</label>
+                            <select class="form-select" name="mbti">
+                                <option value="">请选择...</option>
+                                <optgroup label="分析家">
+                                    <option value="INTJ" {% if default_info.mbti == 'INTJ' %}selected{% endif %}>INTJ (建筑师)</option>
+                                    <option value="INTP" {% if default_info.mbti == 'INTP' %}selected{% endif %}>INTP (逻辑学家)</option>
+                                    <option value="ENTJ" {% if default_info.mbti == 'ENTJ' %}selected{% endif %}>ENTJ (指挥官)</option>
+                                    <option value="ENTP" {% if default_info.mbti == 'ENTP' %}selected{% endif %}>ENTP (辩论家)</option>
+                                </optgroup>
+                                <optgroup label="外交家">
+                                    <option value="INFJ" {% if default_info.mbti == 'INFJ' %}selected{% endif %}>INFJ (提倡者)</option>
+                                    <option value="INFP" {% if default_info.mbti == 'INFP' %}selected{% endif %}>INFP (调停者)</option>
+                                    <option value="ENFJ" {% if default_info.mbti == 'ENFJ' %}selected{% endif %}>ENFJ (主人公)</option>
+                                    <option value="ENFP" {% if default_info.mbti == 'ENFP' %}selected{% endif %}>ENFP (竞选者)</option>
+                                </optgroup>
+                                <optgroup label="守护者">
+                                    <option value="ISTJ" {% if default_info.mbti == 'ISTJ' %}selected{% endif %}>ISTJ (物流师)</option>
+                                    <option value="ISFJ" {% if default_info.mbti == 'ISFJ' %}selected{% endif %}>ISFJ (守卫者)</option>
+                                    <option value="ESTJ" {% if default_info.mbti == 'ESTJ' %}selected{% endif %}>ESTJ (总经理)</option>
+                                    <option value="ESFJ" {% if default_info.mbti == 'ESFJ' %}selected{% endif %}>ESFJ (执政官)</option>
+                                </optgroup>
+                                <optgroup label="探险家">
+                                    <option value="ISTP" {% if default_info.mbti == 'ISTP' %}selected{% endif %}>ISTP (鉴赏家)</option>
+                                    <option value="ISFP" {% if default_info.mbti == 'ISFP' %}selected{% endif %}>ISFP (探险家)</option>
+                                    <option value="ESTP" {% if default_info.mbti == 'ESTP' %}selected{% endif %}>ESTP (企业家)</option>
+                                    <option value="ESFP" {% if default_info.mbti == 'ESFP' %}selected{% endif %}>ESFP (表演者)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label">现居地</label>
+                            <input type="text" class="form-control" name="location" placeholder="例如：上海" value="{{ default_info.location }}">
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label">家乡</label>
+                            <input type="text" class="form-control" name="hometown" placeholder="例如：杭州" value="{{ default_info.hometown }}">
+                        </div>
+                    </div>
+
+                    <div class="mt-4 mb-2">
+                        <button type="submit" class="btn btn-primary w-100 py-3 text-lg">
+                            下一步：AI 深度访谈 <span class="ms-2">→</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4 text-muted small">
+            <p>Love Agent 使用 AI 技术帮助您更深入地了解自己和他人。<br>您的信息将受到严格保护。</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

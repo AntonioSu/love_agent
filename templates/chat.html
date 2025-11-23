@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card" style="height: 80vh;">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Chat with {{ match.name }}</h4>
+        <span class="badge bg-success">Online</span>
+    </div>
+    <div class="card-body overflow-auto" id="chat-box" style="flex: 1; background-color: #f0f2f5;">
+        {% for msg in history %}
+            <div class="d-flex mb-3 {% if msg.role == 'user' %}justify-content-end{% endif %}">
+                <div class="p-3 rounded-3 {% if msg.role == 'user' %}bg-primary text-white{% else %}bg-white text-dark shadow-sm{% endif %}" 
+                     style="max-width: 75%;">
+                    {{ msg.content }}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="card-footer bg-white">
+        <div class="mb-2">
+            <small class="text-muted">Suggested topics: "What are your hobbies?", "How was your day?", "What is your dream vacation?"</small>
+        </div>
+        <form id="chat-form" class="d-flex">
+            <input type="text" id="message-input" class="form-control me-2" placeholder="Type a message..." required>
+            <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chat-box');
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    document.getElementById('chat-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('message-input');
+        const message = input.value;
+        input.value = '';
+
+        // Add user message immediately
+        const userDiv = document.createElement('div');
+        userDiv.className = 'd-flex mb-3 justify-content-end';
+        userDiv.innerHTML = `<div class="p-3 rounded-3 bg-primary text-white" style="max-width: 75%;">${message}</div>`;
+        chatBox.appendChild(userDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        // Send to backend
+        const formData = new FormData();
+        formData.append('message', message);
+        
+        const response = await fetch(window.location.href, {
+            method: 'POST',
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        // Add AI response
+        const aiDiv = document.createElement('div');
+        aiDiv.className = 'd-flex mb-3';
+        aiDiv.innerHTML = `<div class="p-3 rounded-3 bg-white text-dark shadow-sm" style="max-width: 75%;">${data.response}</div>`;
+        chatBox.appendChild(aiDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+</script>
+{% endblock %}
+
